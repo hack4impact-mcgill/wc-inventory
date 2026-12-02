@@ -8,7 +8,7 @@
     "build": "tsc && vite build",
     "format": "prettier --write .",
     "preview": "vite preview",
-    "update-types": "npx supabase gen types typescript --project-id qtozlukrkvmcjdfkrstp > src/types/supabase.ts",
+    "update-types": "npx supabase gen types typescript --linked > src/types/supabase.ts",
     "prepare": "husky && husky install",
     "postinstall": "husky install"
   },
