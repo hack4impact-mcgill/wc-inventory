@@ -1,7 +1,6 @@
 import { UserFormData } from "@/features/admin-dashboard/tabs/user-management/types";
 import { UserView } from "@/types/user";
 import { supabase } from "../supabaseClient";
-import { cryptoUtils } from "@/lib/crypto";
 
 export const userApi = {
   getUsers: async () => {
@@ -28,13 +27,11 @@ export const userApi = {
   createUser: async (
     userData: UserFormData,
   ): Promise<{ user: UserFormData; message: string }> => {
-    const encrypted = cryptoUtils.encrypt(userData.password);
-
     // TODO - Permissions Check
     const { data, error } = await supabase.functions.invoke("create-user", {
       body: {
         email: userData.email,
-        password: encrypted,
+        password: userData.password,
         role: userData.role,
         name: userData.name,
       },
